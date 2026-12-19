@@ -1952,6 +1952,28 @@
         }
       }
     },
+    "confirm_alias_deactivation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm alias deactivation"
+          }
+        }
+      }
+    },
+    "confirm_alias_deactivation_desc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask for confirmation before deactivating an alias"
+          }
+        }
+      }
+    },
     "confirm_and_setup" : {
       "localizations" : {
         "en" : {
@@ -2023,28 +2045,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copied!"
-          }
-        }
-      }
-    },
-    "confirm_alias_deactivation" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Confirm alias deactivation"
-          }
-        }
-      }
-    },
-    "confirm_alias_deactivation_desc" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask for confirmation before deactivating an alias"
           }
         }
       }
@@ -2252,17 +2252,6 @@
         }
       }
     },
-    "deactivate_alias_confirmation_desc" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Are you sure you want to deactivate this alias? Emails sent to it will no longer be forwarded."
-          }
-        }
-      }
-    },
     "deactivate_alias_action" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2270,6 +2259,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "deactivate alias"
+          }
+        }
+      }
+    },
+    "deactivate_alias_confirmation_desc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Are you sure you want to deactivate this alias? Emails sent to it will no longer be forwarded."
           }
         }
       }
@@ -6671,6 +6671,7 @@
       }
     },
     "rate_this_app" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6681,6 +6682,7 @@
       }
     },
     "rate_this_app_desc" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
