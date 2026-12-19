@@ -16,6 +16,7 @@ public struct Domains: Identifiable, Codable, Hashable, Sendable {
     public let from_name: String?
     public var aliases_count: Int?
     public var family_aliases_count: Int?
+    public let aliases: [Aliases]?
     public let default_recipient: Recipients?
     public var active: Bool
     public var catch_all: Bool

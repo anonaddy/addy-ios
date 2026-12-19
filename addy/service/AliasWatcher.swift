@@ -38,7 +38,8 @@ class AliasWatcher {
                         NotificationHelper().createAliasWatcherNotification(
                             emailDifference: currentEmailsForwarded - previousEmailsForwarded,
                             id: alias.id,
-                            email: alias.email
+                            email: alias.email,
+                            description: alias.description
                         )
                     }
                 }

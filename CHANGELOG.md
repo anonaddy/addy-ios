@@ -1,5 +1,17 @@
 # Changelog
  
+## [v2.7.3] - 2026-12-19
+
+**Added**
+- **Confirm Alias Deactivation**: Added an optional "Confirm alias deactivation" setting in App Settings to prevent accidentally deactivating aliases.
+- **Watch Alias Notification Descriptions**: Added a "Show description instead of alias" option in Watch Alias settings so notifications can display the alias description instead of the alias address.
+- **Rule Match Options**: Added `contains word` and `does not contain word` string match options for rules.
+- **API Model Updates**: Added `custom_alias_random_characters`, `custom_alias_random_length`, `custom_alias_random_charset` to `UserResource`, and `aliases` to `Domains`.
+
+**Fixed & Improved**
+- **Include Deleted in "All" Filter**: Searching or filtering aliases with "All" selected now includes deleted aliases, matching the web app.
+- **Minimum Instance Version**: Updated minimum supported addy.io instance version to 1.7.5.
+
 ## [v2.7.2] - 2026-11-27
 
 **Added**

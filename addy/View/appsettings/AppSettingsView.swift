@@ -18,6 +18,7 @@ struct AppSettingsView: View {
     @State private var storeLogs: Bool = false
     @State private var privacyMode: Bool = false
     @State private var spotlightSearch: Bool = true
+    @State private var confirmAliasDeactivation: Bool = false
     @State private var biometricEnabled: Bool = false
     @State private var preferredMailClient: String = ""
     @State private var isPresentingSelectMailClientBottomSheet: Bool = false
@@ -235,6 +236,14 @@ struct AppSettingsView: View {
                     }
                 }
                 .disabled(privacyMode)
+
+                AddyToggle(isOn: $confirmAliasDeactivation, title: String(localized: "confirm_alias_deactivation"), description: String(localized: "confirm_alias_deactivation_desc"), leadingSystemimage: "checkmark.circle", leadingSystemimageColor: .orange)
+                    .onAppear {
+                        self.confirmAliasDeactivation = MainViewState.shared.settingsManager.getSettingsBool(key: .confirmAliasDeactivation)
+                    }
+                    .onChange(of: confirmAliasDeactivation) {
+                        MainViewState.shared.settingsManager.putSettingsBool(key: .confirmAliasDeactivation, boolean: confirmAliasDeactivation)
+                    }
 
                 
             } header: {

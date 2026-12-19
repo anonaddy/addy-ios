@@ -66,7 +66,7 @@ struct AliasesView: View {
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
 
     enum ActiveAlert {
-        case reachedMaxAliases, deleteAlias, forgetAlias, forgetAliasConfirmation, restoreAlias, error
+        case reachedMaxAliases, deactivateAlias, deleteAlias, forgetAlias, forgetAliasConfirmation, restoreAlias, error
     }
 
     var onRefreshGeneralData: (() -> Void)? = nil
@@ -278,6 +278,14 @@ struct AliasesView: View {
                 switch activeAlert {
                 case .reachedMaxAliases:
                     return Alert(title: Text(String(localized: "aliaswatcher_max_reached")), message: Text(String(localized: "aliaswatcher_max_reached_desc")), dismissButton: .default(Text(String(localized: "understood", bundle: Bundle(for: SharedData.self)))))
+                case .deactivateAlias:
+                    return Alert(title: Text(String(localized: "deactivate_alias")), message: Text(String(localized: "deactivate_alias_confirmation_desc")), primaryButton: .destructive(Text(String(localized: "deactivate_alias"))) {
+                        if let alias = aliasInContextMenu {
+                            Task {
+                                await self.deactivateAlias(alias: alias)
+                            }
+                        }
+                    }, secondaryButton: .cancel())
                 case .deleteAlias:
                     return Alert(title: Text(String(localized: "delete_alias")), message: Text(String(localized: "delete_alias_confirmation_desc")), primaryButton: .destructive(Text(String(localized: "delete"))) {
                         if let alias = aliasInContextMenu {
@@ -662,8 +670,14 @@ struct AliasesView: View {
         } else {
             if alias.active {
                 Button {
-                    Task {
-                        await self.deactivateAlias(alias: alias)
+                    if MainViewState.shared.settingsManager.getSettingsBool(key: .confirmAliasDeactivation) {
+                        self.aliasInContextMenu = alias
+                        self.activeAlert = .deactivateAlias
+                        self.showAlert = true
+                    } else {
+                        Task {
+                            await self.deactivateAlias(alias: alias)
+                        }
                     }
                 } label: {
                     Label(String(localized: "deactivate_alias"), systemImage: "hand.raised")

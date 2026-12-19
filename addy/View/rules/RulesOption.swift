@@ -57,6 +57,8 @@ enum RulesOption {
     static let stringConditionsMatch = [
         "contains",
         "does not contain",
+        "contains word",
+        "does not contain word",
         "is exactly",
         "is not",
         "starts with",
@@ -69,6 +71,8 @@ enum RulesOption {
     static let stringConditionsMatchName = [
         NSLocalizedString("contains", comment: ""),
         NSLocalizedString("does_not_contain", comment: ""),
+        NSLocalizedString("contains_word", comment: ""),
+        NSLocalizedString("does_not_contain_word", comment: ""),
         NSLocalizedString("is_exactly", comment: ""),
         NSLocalizedString("is_not", comment: ""),
         NSLocalizedString("starts_with", comment: ""),
@@ -104,6 +108,8 @@ enum RulesOption {
     static let conditionsMatch = [
         "contains",
         "does not contain",
+        "contains word",
+        "does not contain word",
         "is exactly",
         "is not",
         "starts with",
@@ -120,6 +126,8 @@ enum RulesOption {
     static let conditionsMatchName = [
         NSLocalizedString("contains", comment: ""),
         NSLocalizedString("does_not_contain", comment: ""),
+        NSLocalizedString("contains_word", comment: ""),
+        NSLocalizedString("does_not_contain_word", comment: ""),
         NSLocalizedString("is_exactly", comment: ""),
         NSLocalizedString("is_not", comment: ""),
         NSLocalizedString("starts_with", comment: ""),

@@ -30,6 +30,7 @@ public class SettingsManager {
         case pendingURLFromShareViewController
         case biometricEnabled
         case privacyMode
+        case confirmAliasDeactivation
         case spotlightSearch
         case apiKey
         case baseUrl
@@ -54,6 +55,7 @@ public class SettingsManager {
         case backgroundServiceCacheDomainErrorCount
         case backgroundServiceCacheAccountNotificationsCountPrevious
         case backgroundServiceWatchAliasList
+        case watchAliasShowDescription
         case backgroundServiceCacheWatchAliasData
         case backgroundServiceCacheWatchAliasDataPrevious
     }

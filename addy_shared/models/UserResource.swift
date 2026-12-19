@@ -42,6 +42,9 @@ public struct UserResource: Codable, Sendable {
     public var default_alias_domain: String
     public var default_alias_format: String
     public var alias_separator: String?
+    public var custom_alias_random_characters: Bool?
+    public var custom_alias_random_length: Int?
+    public var custom_alias_random_charset: String?
     public var subscription: String? // Can be nil on selfhosted
     public var subscription_type: String? // Can be nil on selfhosted
     public var subscription_ends_at: String? // Can be nil on selfhosted

@@ -26,14 +26,17 @@ class NotificationHelper {
         }
     }
 
-    func createAliasWatcherNotification(emailDifference: Int, id: String, email: String) {
+    func createAliasWatcherNotification(emailDifference: Int, id: String, email: String, description: String? = nil) {
         let content = UNMutableNotificationContent()
         content.title = String(localized: "notification_new_emails")
 
         if SettingsManager(encrypted: true).getSettingsBool(key: .privacyMode) {
             content.subtitle = String(format: String(localized: "notification_new_emails_desc"), String(emailDifference), String(localized: "one_of_your_aliases"))
         } else {
-            content.subtitle = String(format: String(localized: "notification_new_emails_desc"), String(emailDifference), email)
+            let showDescription = SettingsManager(encrypted: false).getSettingsBool(key: .watchAliasShowDescription)
+            let trimmedDescription = description?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let displayAlias = (showDescription && trimmedDescription?.isEmpty == false) ? trimmedDescription! : email
+            content.subtitle = String(format: String(localized: "notification_new_emails_desc"), String(emailDifference), displayAlias)
         }
 
         content.sound = .default
