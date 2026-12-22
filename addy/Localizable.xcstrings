@@ -937,7 +937,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**What’s new in addy.io for iOS 2.7.2**\n\n🔑 **Update Expired API Keys**\nNo more starting over! If your API key has expired or was revoked, you can now enter a new one right from the splash screen and pick up exactly where you left off.\n\n🛡️ **Account & Instance Validation**\nWhen updating your API key, the app now verifies it belongs to the same account and instance, preventing accidental account switches.\n\n🔍 **Find Alias Shortcut**\nThe Find Alias shortcut now opens the app and takes you straight to the alias it found (#58).\n\n📷 **QR Code Scanning Fix**\nFixed duplicate sign-in attempts while a scanned QR code is being processed.\n\n🚀 **Refinements**\nClearer API key and certificate expiry warnings, updated dependencies, and general performance improvements."
+            "value" : "**What’s new in addy.io for iOS 2.7.3**\n\n🛡️ **Confirm Alias Deactivation**\nAdded an optional \"Confirm alias deactivation\" setting in App Settings so a stray tap won't silently turn off an alias.\n\n🔔 **Watch Alias Descriptions**\nAdded a \"Show description instead of alias\" option in Watch Alias settings so notifications can show your alias description instead of the email address.\n\n🗑️ **Deleted Aliases in \"All\"**\nSearching or filtering aliases with \"All\" selected now includes deleted aliases, matching the web app.\n\n⚙️ **Rules & API Updates**\nAdded `contains word` and `does not contain word` rule match options, plus updated `UserResource` and `Domains` API models."
           }
         }
       }
@@ -1952,6 +1952,28 @@
         }
       }
     },
+    "confirm_alias_deactivation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm alias deactivation"
+          }
+        }
+      }
+    },
+    "confirm_alias_deactivation_desc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask for confirmation before deactivating an alias"
+          }
+        }
+      }
+    },
     "confirm_and_setup" : {
       "localizations" : {
         "en" : {
@@ -1979,6 +2001,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "contains"
+          }
+        }
+      }
+    },
+    "contains_word" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "contains word"
           }
         }
       }
@@ -2226,6 +2259,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "deactivate alias"
+          }
+        }
+      }
+    },
+    "deactivate_alias_confirmation_desc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Are you sure you want to deactivate this alias? Emails sent to it will no longer be forwarded."
           }
         }
       }
@@ -2700,6 +2744,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "does not contain"
+          }
+        }
+      }
+    },
+    "does_not_contain_word" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "does not contain word"
           }
         }
       }
@@ -9526,6 +9581,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep track of emails being forwarded through a specific alias. Open the management page of an alias and enable \"Watch alias\" to be notified of a new forwarded message.\n\nYou can watch a maximum of 25 aliases."
+          }
+        }
+      }
+    },
+    "watch_alias_show_description_desc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display the alias description instead of the alias email address in watch notifications (falls back to the alias if no description is set)"
+          }
+        }
+      }
+    },
+    "watch_alias_show_description_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show description instead of alias"
           }
         }
       }

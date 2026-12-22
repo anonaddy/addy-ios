@@ -162,6 +162,8 @@ public final class AliasRepository: AliasRepositoryProtocol, @unchecked Sendable
         }
         if aliasSortFilterRequest.onlyDeletedAliases {
             queryItems.append(URLQueryItem(name: "filter[deleted]", value: "only"))
+        } else if !aliasSortFilterRequest.onlyActiveAliases && !aliasSortFilterRequest.onlyInactiveAliases && !aliasSortFilterRequest.onlyPinnedAliases {
+            queryItems.append(URLQueryItem(name: "filter[deleted]", value: "with"))
         }
         if aliasSortFilterRequest.onlyPinnedAliases {
             queryItems.append(URLQueryItem(name: "filter[pinned]", value: "true"))

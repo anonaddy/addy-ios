@@ -28,6 +28,14 @@
             ],
             "versions": [
                 {
+                    "version": "2.7.3",
+                    "date": "2026-12-19T00:00:00+01:00",
+                    "size": 39438140,
+                    "downloadURL": "https://github.com/anonaddy/addy-ios/raw/refs/heads/2.7.3/builds/appstorelessRelease%202026-12-19%2020-08-20/addy.ipa",
+                    "localizedDescription": "- Added \"Confirm alias deactivation\" setting to prevent accidentally deactivating aliases\n- Added \"Show description instead of alias\" option for Watch Alias notifications\n- Searching or filtering aliases under \"All\" now includes deleted aliases, matching the web app\n- Added \"contains word\" and \"does not contain word\" rule match options\n- Updated UserResource and Domains API models",
+                    "minOSVersion": "17.0"
+                },
+                {
                     "version": "2.7.2",
                     "date": "2026-11-27T00:00:00+01:00",
                     "size": 39415357,

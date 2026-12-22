@@ -48,7 +48,7 @@ struct AliasDetailView: View {
     @State private var isPresentingEmailSelectionDialog: Bool = false
 
     enum ActiveAlert {
-        case reachedMaxAliases, deleteAliases, restoreAlias, forgetAlias, error
+        case reachedMaxAliases, deactivateAlias, deleteAliases, restoreAlias, forgetAlias, error
     }
 
     let aliasId: String
@@ -171,8 +171,13 @@ struct AliasDetailView: View {
                                     self.isSwitchingAliasActiveState = true
 
                                     if alias.active {
-                                        Task {
-                                            await self.deactivateAlias(alias: alias)
+                                        if MainViewState.shared.settingsManager.getSettingsBool(key: .confirmAliasDeactivation) {
+                                            self.activeAlert = .deactivateAlias
+                                            self.showAlert = true
+                                        } else {
+                                            Task {
+                                                await self.deactivateAlias(alias: alias)
+                                            }
                                         }
                                     } else {
                                         Task {
@@ -399,6 +404,15 @@ struct AliasDetailView: View {
                     switch activeAlert {
                     case .reachedMaxAliases:
                         return Alert(title: Text(String(localized: "aliaswatcher_max_reached")), message: Text(String(localized: "aliaswatcher_max_reached_desc")), dismissButton: .default(Text(String(localized: "understood", bundle: Bundle(for: SharedData.self)))))
+                    case .deactivateAlias:
+                        return Alert(title: Text(String(localized: "deactivate_alias")), message: Text(String(localized: "deactivate_alias_confirmation_desc")), primaryButton: .destructive(Text(String(localized: "deactivate_alias"))) {
+                            Task {
+                                await self.deactivateAlias(alias: alias)
+                            }
+                        }, secondaryButton: .cancel {
+                            self.isSwitchingAliasActiveState = false
+                            self.isAliasActive = true
+                        })
                     case .deleteAliases:
                         return Alert(title: Text(String(localized: "delete_alias")), message: Text(String(localized: "delete_alias_confirmation_desc")), primaryButton: .destructive(Text(String(localized: "delete"))) {
                             isDeletingAlias = true
