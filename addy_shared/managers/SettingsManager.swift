@@ -69,36 +69,48 @@ public class SettingsManager {
     private let keychain = KeychainSwift()
     private let useKeychain: Bool
 
+    private static var defaultSuiteName: String {
+        #if os(watchOS)
+            #if DEBUG
+                return "group.host.stjin.addy.debug.watchkitapp"
+            #else
+                return "group.host.stjin.addy.watchkitapp"
+            #endif
+        #elseif os(iOS)
+            #if DEBUG
+                return "group.host.stjin.addy.debug"
+            #else
+                return "group.host.stjin.addy"
+            #endif
+        #else
+            return "group.host.stjin.addy"
+        #endif
+    }
+
     public init(encrypted: Bool, user: Int = 1) {
         self.user = user
         useKeychain = encrypted
 
-        #if os(watchOS)
-            // WatchOS Configuration
-            #if DEBUG
-                let suiteName = "group.host.stjin.addy.debug.watchkitapp"
-            #else
-                let suiteName = "group.host.stjin.addy.watchkitapp"
-            #endif
+        let suiteName = Self.defaultSuiteName
+        let hasAppGroup = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: suiteName) != nil
 
-        #elseif os(iOS)
-            // iOS Configuration
-            #if DEBUG
-                let suiteName = "group.host.stjin.addy.debug"
-            #else
-                let suiteName = "group.host.stjin.addy"
-            #endif
-        #endif
-
-        keychain.accessGroup = suiteName
+        if hasAppGroup {
+            keychain.accessGroup = suiteName
+            _ = keychain.getBool("__keychain_access_probe__")
+            if keychain.lastResultCode == errSecMissingEntitlement {
+                keychain.accessGroup = nil
+            }
+        } else {
+            keychain.accessGroup = nil
+        }
 
         if encrypted {
             prefs = nil
         } else {
-            prefs = UserDefaults(suiteName: suiteName)
+            prefs = hasAppGroup ? UserDefaults(suiteName: suiteName) : UserDefaults.standard
         }
         #if DEBUG
-            print("SettingsManager initialized with suiteName: \(suiteName)")
+            print("SettingsManager initialized with suiteName: \(suiteName), hasAppGroup: \(hasAppGroup), keychainAccessGroup: \(keychain.accessGroup ?? "default")")
         #endif
     }
 
@@ -231,21 +243,7 @@ public class SettingsManager {
         if useKeychain {
             keychain.clear()
         } else {
-            #if os(watchOS)
-                #if DEBUG
-                    let suiteName = "group.host.stjin.addy.debug.watchkitapp"
-                #else
-                    let suiteName = "group.host.stjin.addy.watchkitapp"
-                #endif
-            #else
-                #if DEBUG
-                    let suiteName = "group.host.stjin.addy.debug"
-                #else
-                    let suiteName = "group.host.stjin.addy"
-                #endif
-            #endif
-
-            if let keys = UserDefaults(suiteName: suiteName)?.dictionaryRepresentation().keys {
+            if let keys = prefs?.dictionaryRepresentation().keys {
                 for key in keys {
                     prefs?.removeObject(forKey: key)
                 }
