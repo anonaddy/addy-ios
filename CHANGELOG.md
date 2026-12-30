@@ -1,5 +1,14 @@
 # Changelog
  
+## [v2.7.4] - 2026-12-30
+
+**Added**
+- **Offer Notification Toggle**: Added a "Notify me about offers" toggle (off by default) in Account Notifications settings to opt in or out of `Offer` category notifications.
+
+**Fixed & Improved**
+- **AltStore / Resigned IPA Login Fix**: Added automatic fallback to the app's default Keychain and `UserDefaults` when the App Group entitlement is unavailable after resigning (#9).
+- **Resizable Description Sheets**: Made description edit sheets resizable (`.medium` / `.large`) and auto-growing up to 15 lines (#106).
+
 ## [v2.7.3] - 2026-12-19
 
 **Added**

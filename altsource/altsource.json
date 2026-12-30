@@ -28,6 +28,14 @@
             ],
             "versions": [
                 {
+                    "version": "2.7.4",
+                    "date": "2026-12-30T00:00:00+01:00",
+                    "size": 40469563,
+                    "downloadURL": "https://github.com/anonaddy/addy-ios/raw/refs/heads/master/builds/appstorelessRelease%202026-12-30%2011-37-51/addy.ipa",
+                    "localizedDescription": "- Added \"Notify me about offers\" toggle (off by default) in Account Notifications settings\n- Fixed login on AltStore/resigned IPA builds (#9)\n- Made description edit sheets resizable and auto-growing",
+                    "minOSVersion": "17.0"
+                },
+                {
                     "version": "2.7.3",
                     "date": "2026-12-19T00:00:00+01:00",
                     "size": 39438140,
