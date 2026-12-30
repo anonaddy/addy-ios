@@ -20,6 +20,7 @@ public class SettingsManager {
         case notifyFailedDeliveries
         case notifyFailedDeliveriesType
         case notifyAccountNotifications
+        case notifyAccountNotificationsOffers
         case notifyApiTokenExpiry
         case notifyCertificateExpiry
         case notifyDomainError

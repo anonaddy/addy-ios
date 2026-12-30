@@ -6148,6 +6148,28 @@
         }
       }
     },
+    "notify_account_notifications_offers_desc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receive notifications for offers and promotions"
+          }
+        }
+      }
+    },
+    "notify_account_notifications_offers_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notify me about offers"
+          }
+        }
+      }
+    },
     "notify_api_token_expiry_feature_section_desc" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6671,7 +6693,6 @@
       }
     },
     "rate_this_app" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6682,7 +6703,6 @@
       }
     },
     "rate_this_app_desc" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

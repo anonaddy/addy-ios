@@ -11,6 +11,7 @@ import SwiftUI
 struct AppSettingsFeaturesNotifyAccountNotificationsView: View {
     @State var isShowingAccountNotificationsView: Bool = false
     @State var notifyAccountNotifications: Bool = false
+    @State var notifyAccountNotificationsOffers: Bool = false
 
     var body: some View {
         #if DEBUG
@@ -29,6 +30,16 @@ struct AppSettingsFeaturesNotifyAccountNotificationsView: View {
                         if notifyAccountNotifications != MainViewState.shared.settingsManager.getSettingsBool(key: .notifyAccountNotifications) {
                             MainViewState.shared.settingsManager.putSettingsBool(key: .notifyAccountNotifications, boolean: notifyAccountNotifications)
                             BackgroundWorkerHelper.shared.scheduleAppRefresh()
+                        }
+                    }
+
+                AddyToggle(isOn: $notifyAccountNotificationsOffers, title: String(localized: "notify_account_notifications_offers_title"), description: String(localized: "notify_account_notifications_offers_desc"))
+                    .onAppear {
+                        self.notifyAccountNotificationsOffers = MainViewState.shared.settingsManager.getSettingsBool(key: .notifyAccountNotificationsOffers)
+                    }
+                    .onChange(of: notifyAccountNotificationsOffers) {
+                        if notifyAccountNotificationsOffers != MainViewState.shared.settingsManager.getSettingsBool(key: .notifyAccountNotificationsOffers) {
+                            MainViewState.shared.settingsManager.putSettingsBool(key: .notifyAccountNotificationsOffers, boolean: notifyAccountNotificationsOffers)
                         }
                     }
 

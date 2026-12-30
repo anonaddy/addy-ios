@@ -111,7 +111,7 @@ struct AccountNotificationsView: View {
                             }
                             // When this section is visible that means there is data. Make sure to update the amount of account notifications in cache
                         }.textCase(nil).onAppear(perform: {
-                            updateTheCacheANCount(count: accountNotifications.data.count)
+                            updateTheCacheANCount(count: AppMaintenanceRepository.shared.filterAccountNotificationsForCount(accountNotifications.data).count)
                         })
                     }
                 }

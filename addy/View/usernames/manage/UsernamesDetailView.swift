@@ -216,7 +216,7 @@ struct UsernamesDetailView: View {
                             shouldReloadDataInParent = true
                         }
                     }
-                    .presentationDetents([.large])
+                    .presentationDetents([.medium, .large])
                 }
                 .sheet(isPresented: $isPresentingEditUsernameFromNameBottomSheet) {
                     NavigationStack {
@@ -229,7 +229,7 @@ struct UsernamesDetailView: View {
                             shouldReloadDataInParent = true
                         }
                     }
-                    .presentationDetents([.large])
+                    .presentationDetents([.medium, .large])
                 }
                 .sheet(isPresented: $isPresentingEditUsernameAutoCreateRegexBottomSheet) {
                     NavigationStack {
@@ -242,7 +242,7 @@ struct UsernamesDetailView: View {
                             shouldReloadDataInParent = true
                         }
                     }
-                    .presentationDetents([.large])
+                    .presentationDetents([.medium, .large])
                 }
                 .sheet(isPresented: $isPresentingEditUsernameRecipientsBottomSheet) {
                     NavigationStack {
