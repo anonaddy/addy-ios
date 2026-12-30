@@ -937,7 +937,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**What’s new in addy.io for iOS 2.7.3**\n\n🛡️ **Confirm Alias Deactivation**\nAdded an optional \"Confirm alias deactivation\" setting in App Settings so a stray tap won't silently turn off an alias.\n\n🔔 **Watch Alias Descriptions**\nAdded a \"Show description instead of alias\" option in Watch Alias settings so notifications can show your alias description instead of the email address.\n\n🗑️ **Deleted Aliases in \"All\"**\nSearching or filtering aliases with \"All\" selected now includes deleted aliases, matching the web app.\n\n⚙️ **Rules & API Updates**\nAdded `contains word` and `does not contain word` rule match options, plus updated `UserResource` and `Domains` API models."
+            "value" : "**What’s new in addy.io for iOS 2.7.4**\n\n🎁 **Offer Notification Toggle**\nAdded a \"Notify me about offers\" toggle (off by default) in Account Notifications settings so you can choose whether `Offer` notifications come through.\n\n🔑 **AltStore Login Fix**\nFixed login failing on AltStore/resigned builds by falling back to the app's default Keychain and `UserDefaults` when App Group entitlements aren't available (#9).\n\n📝 **Resizable Description Sheets**\nDescription edit sheets can now be dragged between medium and large, and the text field grows automatically with your text."
           }
         }
       }
@@ -6148,6 +6148,28 @@
         }
       }
     },
+    "notify_account_notifications_offers_desc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receive notifications for offers and promotions"
+          }
+        }
+      }
+    },
+    "notify_account_notifications_offers_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notify me about offers"
+          }
+        }
+      }
+    },
     "notify_api_token_expiry_feature_section_desc" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6671,7 +6693,6 @@
       }
     },
     "rate_this_app" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6682,7 +6703,6 @@
       }
     },
     "rate_this_app_desc" : {
-      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

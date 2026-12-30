@@ -341,7 +341,7 @@ struct AliasDetailView: View {
                             shouldReloadDataInParent = true
                         }
                     }
-                    .presentationDetents([.large])
+                    .presentationDetents([.medium, .large])
                 }
                 .sheet(isPresented: $isPresentingEditAliasRecipientsBottomSheet) {
                     NavigationStack {
@@ -386,7 +386,7 @@ struct AliasDetailView: View {
                             shouldReloadDataInParent = true
                         }
                     }
-                    .presentationDetents([.large])
+                    .presentationDetents([.medium, .large])
                 }
                 .sheet(isPresented: $isPresentingEditAliasSendMailRecipientBottomSheet) {
                     NavigationStack {

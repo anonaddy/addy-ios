@@ -44,11 +44,13 @@ public final class AppMaintenanceRepository: AppMaintenanceRepositoryProtocol, @
 
     private let apiClient: APIClientProtocol
     private let encryptedSettingsManager: SettingsManager
+    private let settingsManager: SettingsManager
     private let loggingHelper: LoggingHelper
 
     public init(apiClient: APIClientProtocol = APIClient.shared) {
         self.apiClient = apiClient
         self.encryptedSettingsManager = SettingsManager(encrypted: true)
+        self.settingsManager = SettingsManager(encrypted: false)
         self.loggingHelper = LoggingHelper()
     }
 
@@ -95,16 +97,25 @@ public final class AppMaintenanceRepository: AppMaintenanceRepositoryProtocol, @
         return try await apiClient.request(endpoint)
     }
 
+    public func filterAccountNotificationsForCount(_ notifications: [AccountNotifications]) -> [AccountNotifications] {
+        let includeOffers = settingsManager.getSettingsBool(key: .notifyAccountNotificationsOffers)
+        if includeOffers {
+            return notifications
+        }
+        return notifications.filter { $0.category.caseInsensitiveCompare("Offer") != .orderedSame }
+    }
+
     public func cacheAccountNotificationsCountForWidgetAndBackgroundService() async -> Bool {
         do {
             let result = try await getAllAccountNotifications()
+            let filteredCount = filterAccountNotificationsForCount(result.data).count
             encryptedSettingsManager.putSettingsInt(
                 key: .backgroundServiceCacheAccountNotificationsCountPrevious,
                 int: encryptedSettingsManager.getSettingsInt(key: .backgroundServiceCacheAccountNotificationsCount)
             )
             encryptedSettingsManager.putSettingsInt(
                 key: .backgroundServiceCacheAccountNotificationsCount,
-                int: result.data.count
+                int: filteredCount
             )
             return true
         } catch {

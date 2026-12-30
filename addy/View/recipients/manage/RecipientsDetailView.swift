@@ -309,7 +309,7 @@ struct RecipientsDetailView: View {
                         shouldReloadDataInParent = true
                     }
                 }
-                .presentationDetents([.large])
+                .presentationDetents([.medium, .large])
             }
             .sheet(isPresented: $isPresentingAddRecipientPublicGpgKeyBottomSheet) {
                 NavigationStack {

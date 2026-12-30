@@ -267,7 +267,7 @@ struct DomainsDetailView: View {
                             shouldReloadDataInParent = true
                         }
                     }
-                    .presentationDetents([.large])
+                    .presentationDetents([.medium, .large])
                 }
                 .sheet(isPresented: $isPresentingEditDomainFromNameBottomSheet) {
                     NavigationStack {
@@ -280,7 +280,7 @@ struct DomainsDetailView: View {
                             shouldReloadDataInParent = true
                         }
                     }
-                    .presentationDetents([.large])
+                    .presentationDetents([.medium, .large])
                 }
                 .sheet(isPresented: $isPresentingEditDomainAutoCreateRegexBottomSheet) {
                     NavigationStack {
@@ -293,7 +293,7 @@ struct DomainsDetailView: View {
                             shouldReloadDataInParent = true
                         }
                     }
-                    .presentationDetents([.large])
+                    .presentationDetents([.medium, .large])
                 }
                 .sheet(isPresented: $isPresentingEditDomainRecipientsBottomSheet) {
                     NavigationStack {

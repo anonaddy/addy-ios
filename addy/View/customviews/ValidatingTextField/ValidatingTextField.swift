@@ -17,31 +17,15 @@ struct ValidatingTextField: View {
     var body: some View {
         VStack(alignment: .leading) {
             if fieldType == .bigText {
-                VStack(alignment: .leading) {
-                    ScrollView {
-                        TextEditor(text: $value)
-                            .onChange(of: value) {
-                                withAnimation {
-                                    error = fieldType.validate(value: value)
-                                }
-                            }
-                            .frame(height: 150)
-                            .scrollContentBackground(.hidden)
-                            .autocorrectionDisabled(true)
-                            .keyboardType(fieldType.getKeyboardType())
+                TextField(placeholder, text: $value, axis: .vertical)
+                    .lineLimit(5...15)
+                    .onChange(of: value) {
+                        withAnimation {
+                            error = fieldType.validate(value: value)
+                        }
                     }
-                    .scrollContentBackground(.hidden)
-                    .frame(height: 150)
-
-                }.overlay {
-                    if value.isEmpty {
-                        TextEditor(text: .constant(placeholder))
-                            .font(.body)
-                            .foregroundColor(.gray.opacity(0.5))
-                            .disabled(true)
-                            .frame(height: 150)
-                    }
-                }
+                    .autocorrectionDisabled(true)
+                    .keyboardType(fieldType.getKeyboardType())
 
             } else if fieldType == .password {
                 SecureField(placeholder, text: $value)

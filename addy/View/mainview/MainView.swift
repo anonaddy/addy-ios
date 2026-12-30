@@ -457,9 +457,10 @@ struct MainView: View {
     private func checkForNewAccountNotifications() async {
         do {
             let result = try await AppMaintenanceRepository.shared.getAllAccountNotifications()
+            let filteredCount = AppMaintenanceRepository.shared.filterAccountNotificationsForCount(result.data).count
             let currentCount = mainViewState.encryptedSettingsManager.getSettingsInt(key: .backgroundServiceCacheAccountNotificationsCount)
-            if result.data.count > currentCount {
-                withAnimation { mainViewState.newAccountNotifications = result.data.count - currentCount }
+            if filteredCount > currentCount {
+                withAnimation { mainViewState.newAccountNotifications = filteredCount - currentCount }
             }
         } catch {
             // Error will be logged when user has enabled this
